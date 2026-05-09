@@ -1,0 +1,21 @@
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a routerLink="/articles" class="brand">
+      <span class="brand-dot"></span>BlogApp
+    </a>
+    <div class="nav-links">
+      <a routerLink="/articles" routerLinkActive="active">Articles</a>
+      <ng-container *ngIf="currentUser; else guestLinks">
+        <a routerLink="/editor" routerLinkActive="active">New Article</a>
+        <span class="nav-divider"></span>
+        <span class="username">{{ currentUser.username }}</span>
+        <button class="btn btn-sm btn-ghost" (click)="logout()">Sign out</button>
+      </ng-container>
+      <ng-template #guestLinks>
+        <span class="nav-divider"></span>
+        <a routerLink="/login" routerLinkActive="active">Sign in</a>
+        <a routerLink="/register" class="btn btn-sm btn-primary">Register</a>
+      </ng-template>
+    </div>
+  </div>
+</nav>
